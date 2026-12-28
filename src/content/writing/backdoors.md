@@ -88,7 +88,7 @@ None of these scanners is complete on its own. Each one can find some types of b
 
 It seems unlikely that we'll develop a single scanner that is a silver bullet for detecting backdoors. We are, after all, searching for a needle in a haystack. However, the existing set of scanners have quite promising results for identifying the low hanging fruit.
 
-Just like antivirus software helps to protect us from the cheapest and most egregious attacks, scanning open-weight models can do the same. A scan shouldn't be a signal that you can trust a model, but rather a signal that you can't, and just one part of a layered approach to security.
+Just like antivirus software, scanning open-weight models can help to protect us from the cheapest and most egregious attacks. A scan shouldn't be a signal that you can trust a model, but rather a signal that you can't, and just one part of a layered approach to security.
 
 <p class="decision-label">What would change my mind</p>
 
