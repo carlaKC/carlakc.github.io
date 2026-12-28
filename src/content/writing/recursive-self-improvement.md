@@ -1,11 +1,8 @@
 ---
 title: Building Intuition for Recursive Self Improvement
 date: 2026-10-02
+description: "Everyone is talking about AI. It’s noisy and political and hyped and uncertain, which makes it difficult to form your own opinion in the sea of information out there. More recently, everyone is talking about whether it’s going to [kill us all](https://x.com/hilbertspaess/status/2097476196791709843)."
 ---
-
-Everyone is talking about AI. It’s noisy and political and hyped and uncertain, which makes it difficult to form your own opinion in the sea of information out there.
-
-More recently, everyone is talking about whether it’s going to [kill us all](https://x.com/hilbertspaess/status/2097476196791709843).
 
 One of the buzzwords at the heart of this discussion is **recursive self-improvement (RSI)**. This is the idea that once models become competent at performing research, they’ll be able to use that ability to improve themselves. AI is undoubtedly already significantly assisting human AI researchers, but RSI focuses on the ability for a model to perform research with no human assistance or intervention.
 
