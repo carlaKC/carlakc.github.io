@@ -17,6 +17,18 @@ const dateStr = post.data.date.toLocaleDateString('en-US', {
   day: 'numeric',
   timeZone: 'UTC',
 });
+// Descriptions can use ~~strikethrough~~ and [links](url). The meta tag is plain text,
+// so it leaves out struck text and keeps only the text of links.
+const description = post.data.description;
+const metaDescription = description
+  ?.replace(/~~.+?~~\s*/g, '')
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const descriptionParts = (description?.split(/(~~.+?~~|\[[^\]]+\]\([^)]+\))/) ?? []).map((part) => {
+  const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+  if (link) return { text: link[1], href: link[2] };
+  if (/^~~.+~~$/.test(part)) return { text: part.slice(2, -2), struck: true };
+  return { text: part };
+});
 // Reading time: visible prose at 230 wpm, plus time to look at charts and use interactives
 const body = post.body ?? '';
 const prose = body
@@ -28,7 +40,7 @@ const images = (body.match(/<img\b/g) ?? []).length;
 const interactives = (body.match(/<iframe\b/g) ?? []).length;
 const minutes = Math.max(1, Math.round(words / 230 + images * 0.25 + interactives * 1.5));
 ---
-<Base title={`${post.data.title} — Carla Kirk-Cohen`} description={post.data.description} wide background="/blog-background.webp" noindex={post.data.unlisted}>
+<Base title={`${post.data.title} — Carla Kirk-Cohen`} description={metaDescription} wide background="/blog-background.webp" noindex={post.data.unlisted}>
   <header class="post-hero reveal">
     <div class="wrap">
       <p class="eyebrow">
@@ -36,7 +48,7 @@ const minutes = Math.max(1, Math.round(words / 230 + images * 0.25 + interactive
         Long post
       </p>
       <h1>{post.data.title}</h1>
-      {post.data.description && <p class="byline">{post.data.description}</p>}
+      {description && <p class="byline">{descriptionParts.map(({ text, href, struck }) => (href ? <a href={href}>{text}</a> : struck ? <s>{text}</s> : text))}</p>}
       <p class="post-meta">
         <time datetime={post.data.date.toISOString()}>{dateStr}</time>
         <span aria-hidden="true">·</span>
@@ -89,11 +101,11 @@ const minutes = Math.max(1, Math.round(words / 230 + images * 0.25 + interactive
     }
     .byline {
       margin: 1.3rem 0 0;
-      max-width: 40rem;
       color: var(--terracotta-ink);
       font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.28rem);
       line-height: 1.5;
     }
+    .byline a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; }
     .post-meta {
       display: flex;
       gap: 0.6rem;
@@ -111,11 +123,6 @@ const minutes = Math.max(1, Math.round(words / 230 + images * 0.25 + interactive
 
     /* ---- long-form prose ---- */
     .prose { line-height: 1.78; }
-    .prose > :global(p:first-child) {
-      font-size: 1.14em;
-      line-height: 1.7;
-      color: var(--ink);
-    }
     .prose :global(h2) {
       margin: 3.2rem 0 1rem;
       font-size: 1.5rem;
